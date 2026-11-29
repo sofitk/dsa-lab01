@@ -1,0 +1,7 @@
+.venv*
+__pycache__
+*.pyc
+.git
+.DS_Store
+items_pb2.py
+items_pb2_grpc.py

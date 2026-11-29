@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package dsa.items;
+
+// Keep existing field numbers when the contract evolves.
+message Item {
+  int32 id = 1;
+  string name = 2;
+  string status = 3;
+  string category = 4;
+}
+
+message ItemIdRequest { int32 id = 1; }
+
+// The caller supplies writable fields; the service supplies the ID.
+message CreateItemRequest {
+  string name = 1;
+  string status = 2;
+  string category = 3;
+}
+
+message ListItemsRequest {}
+
+service ItemService {
+  rpc GetItemById(ItemIdRequest) returns (Item);
+  rpc CreateItem(CreateItemRequest) returns (Item);
+  rpc ListItems(ListItemsRequest) returns (stream Item);
+}
